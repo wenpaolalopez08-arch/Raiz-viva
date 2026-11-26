@@ -1,0 +1,171 @@
+/* ========== 1. IDENTIDAD VISUAL ========== */
+/* :root guarda "variables": las defines una vez y las usas con var(--nombre) */
+:root {
+  --verde: #12382F;      /* color principal (palma) */
+  --mango: #F2A93B;      /* color de acento (botones, precios) */
+  --menta: #E4F1EC;      /* fondo suave */
+  --blanco: #FFFFFF;
+  --texto: #1B1F1D;
+  --radio: 18px;         /* redondeo de esquinas */
+}
+
+/* ========== 2. TIPOGRAFÍA Y BASE ========== */
+* { box-sizing: border-box; margin: 0; }
+/* Todos los elementos: el padding no agranda las cajas; sin márgenes por defecto */
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+/* scroll suave al usar el menú; scroll-padding evita que el encabezado tape el título */
+
+body {
+  font-family: "Nunito Sans", Arial, sans-serif;  /* si falla Google Fonts, usa Arial */
+  color: var(--texto);
+  background: var(--blanco);
+  line-height: 1.6;       /* espacio entre renglones: más fácil de leer */
+}
+
+h1, h2, h3 { font-family: "Bricolage Grotesque", Arial, sans-serif; color: var(--verde); line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; }
+/* clamp(mínimo, ideal, máximo): el tamaño crece con la pantalla pero con límites */
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 1.2rem; }
+h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+img { max-width: 100%; display: block; }
+a { color: var(--verde); }
+
+section { padding: 4.5rem 6vw; }
+/* Espacio arriba/abajo (4.5rem) y a los lados (6vw = 6% del ancho) en todas las secciones */
+
+/* ========== BOTONES ========== */
+.boton, .boton-pequeno, .boton-calcular, .boton-contacto {
+  display: inline-block;
+  background: var(--mango);
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;    /* quita el subrayado de los enlaces */
+  border: 0;
+  border-radius: 999px;     /* forma de píldora */
+  padding: .8rem 1.6rem;
+  cursor: pointer;          /* manita al pasar el cursor */
+  font-family: inherit;
+  font-size: 1rem;
+  transition: transform .2s, background .2s;
+}
+/* Efecto hover: lo que pasa al poner el cursor encima */
+.boton:hover, .boton-pequeno:hover, .boton-calcular:hover, .boton-contacto:hover {
+  background: var(--verde);
+  color: var(--blanco);
+  transform: translateY(-3px);   /* sube 3px */
+}
+.boton-pequeno { padding: .5rem 1.1rem; font-size: .9rem; }
+
+/* ========== 3. ENCABEZADO ========== */
+.encabezado {
+  position: sticky; top: 0; z-index: 10;   /* se queda fijo arriba al hacer scroll */
+  display: flex; justify-content: space-between; align-items: center;  /* logo a la izquierda, menú a la derecha */
+  flex-wrap: wrap; gap: .5rem 1.5rem;       /* en celular el menú baja a otra línea */
+  background: var(--verde);
+  padding: .9rem 6vw;
+}
+.logo h2 { color: var(--mango); margin: 0; font-size: 1.6rem; }
+.menu { display: flex; flex-wrap: wrap; gap: 1.3rem; }
+.menu a { color: var(--blanco); text-decoration: none; font-weight: 600; padding: .2rem 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.menu a:hover, .menu a:focus-visible { border-bottom-color: var(--mango); }
+
+/* ========== 4. PORTADA ========== */
+.portada {
+  display: grid; grid-template-columns: 1.1fr .9fr;  /* 2 columnas: texto e imagen */
+  align-items: center; gap: 3rem;
+  background: var(--menta);
+  min-height: 80vh;     /* 80% de la altura de la pantalla */
+}
+.portada-texto p { font-size: 1.2rem; margin: 1.2rem 0 2rem; max-width: 34ch; }
+.portada-imagen img {
+  border-radius: 999px 999px var(--radio) var(--radio);  /* forma de arco arriba */
+  aspect-ratio: 4 / 5; object-fit: cover; width: 100%;   /* recorta la foto sin deformarla */
+}
+
+/* ========== 5. SECCIONES: NOSOTROS ========== */
+.sobre-nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.nosotros-imagen img { border-radius: var(--radio); }
+.nosotros-contenido p { margin-bottom: 1rem; max-width: 55ch; }
+.nosotros-contenido .boton { margin-top: .8rem; }
+
+/* ========== 6. CATÁLOGO ========== */
+.catalogo { background: var(--blanco); }
+.catalogo h2 { text-align: center; }
+.contenedor-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* tantas columnas como quepan */
+  gap: 1.8rem;
+}
+.tarjeta {
+  background: var(--blanco);
+  border: 2px solid var(--menta);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.tarjeta:hover { transform: translateY(-6px); border-color: var(--mango); box-shadow: 0 14px 30px rgba(18, 56, 47, .15); }
+.tarjeta img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.tarjeta-info { padding: 1.2rem; display: grid; gap: .5rem; justify-items: start; }
+.precio { font-family: "Bricolage Grotesque", Arial, sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--verde); }
+
+/* ========== 7. PROMOCIONES (fondo oscuro para diferenciarla) ========== */
+.promociones { background: var(--verde); }
+.tarjeta-promocion {
+  display: grid; grid-template-columns: 1fr 1.2fr; align-items: center;
+  max-width: 950px; margin: 0 auto;
+  background: var(--mango); border-radius: var(--radio); overflow: hidden;
+}
+.tarjeta-promocion img { height: 100%; object-fit: cover; }
+.contenido-promocion { padding: 2.2rem; }
+.descuento { display: inline-block; background: var(--verde); color: var(--mango); font-weight: 700; padding: .3rem .9rem; border-radius: 999px; margin-bottom: .8rem; }
+.contenido-promocion p { margin-bottom: 1.4rem; }
+.contenido-promocion .boton { background: var(--verde); color: var(--blanco); }
+.contenido-promocion .boton:hover { background: var(--blanco); color: var(--verde); }
+
+/* ========== 8. CALCULADORA ========== */
+.seccion-calculadora { background: var(--menta); }
+.seccion-calculadora h2 { text-align: center; }
+.calculadora-contenedor { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; max-width: 950px; margin: 0 auto; }
+.calculadora-formulario, .resultado-calculadora { background: var(--blanco); padding: 2rem; border-radius: var(--radio); }
+label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+input, select, textarea {
+  width: 100%; padding: .75rem 1rem; font: inherit;
+  border: 2px solid var(--menta); border-radius: 12px; background: var(--blanco);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); }  /* resalta el campo activo */
+.boton-calcular, .boton-contacto { margin-top: 1.5rem; width: 100%; }
+.resultado-calculadora { background: var(--verde); color: var(--blanco); align-self: start; }
+.resultado-calculadora h3 { color: var(--mango); }
+.resultado-calculadora hr { border: 0; border-top: 1px solid rgba(255, 255, 255, .25); margin: 1rem 0; }
+.valor-total { display: block; font-family: "Bricolage Grotesque", Arial, sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--mango); }
+.mensaje-calculadora { font-size: .9rem; opacity: .8; margin-top: .6rem; }
+
+/* ========== 9. CONTACTO ========== */
+.seccion-contacto h2 { text-align: center; }
+.contacto-contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 950px; margin: 0 auto; }
+.dato-contacto { margin-bottom: 1rem; }
+.dato-contacto h4 { color: var(--verde); }
+.contacto-formulario { background: var(--menta); padding: 2rem; border-radius: var(--radio); }
+
+/* ========== 10. PIE DE PÁGINA ========== */
+.pie { background: var(--verde); color: var(--blanco); text-align: center; padding: 2rem 6vw; }
+.pie a { color: var(--mango); margin: 0 .6rem; }
+
+/* ========== CELULARES ========== */
+/* Estas reglas solo aplican si la pantalla mide 800px o menos */
+@media (max-width: 800px) {
+  section { padding: 3rem 6vw; }
+  .portada, .sobre-nosotros, .tarjeta-promocion, .calculadora-contenedor, .contacto-contenedor {
+    grid-template-columns: 1fr;   /* todo en una sola columna */
+  }
+  .portada { min-height: auto; }
+  .portada-imagen { order: -1; }  /* la imagen sube antes del texto */
+  .encabezado { justify-content: center; }
+  .menu { justify-content: center; gap: .8rem 1rem; }
+}
+
+/* Respeta a quien tiene desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

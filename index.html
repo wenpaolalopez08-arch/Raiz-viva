@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raíz Viva | Cuidado capilar en Barranquilla</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- 1. ENCABEZADO Y MENÚ -->
+  <header class="encabezado">
+    <div class="logo"><h2>Raíz Viva</h2></div>
+
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#productos">Productos</a>
+      <a href="#promociones">Promociones</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- 2. PORTADA -->
+  <section id="inicio" class="portada">
+    <div class="portada-texto">
+      <h1>Cabello sano, aunque suba la humedad</h1>
+      <p>Shampoo, acondicionador y mascarillas pensados para el clima del Caribe.</p>
+      <a href="#productos" class="boton">Ver productos</a>
+    </div>
+
+    <div class="portada-imagen">
+      <img src="/img/hero.svg" alt="Productos para el cabello Raíz Viva">
+    </div>
+  </section>
+
+  <!-- 3. SOBRE NOSOTROS -->
+  <section id="nosotros" class="sobre-nosotros">
+    <div class="nosotros-imagen">
+      <img src="/img/nosotros.svg" alt="Nuestro emprendimiento">
+    </div>
+
+    <div class="nosotros-contenido">
+      <h2>Nacimos en la cocina de casa</h2>
+      <p>Empecé mezclando aceites y extractos naturales para mi propio cabello. Mis amigas los probaron, les gustaron, y hoy los hacemos en pequeños lotes en Barranquilla.</p>
+      <p>Nos diferencia que cada producto se formula para el calor y la humedad de la costa, sin excesos de químicos.</p>
+      <a href="#productos" class="boton">Conoce nuestros productos</a>
+    </div>
+  </section>
+
+  <!-- 4. CATÁLOGO -->
+  <section id="productos" class="catalogo">
+    <h2>Nuestros productos</h2>
+
+    <div class="contenedor-productos">
+
+      <article class="tarjeta">
+        <img src="/img/producto1.svg" alt="Shampoo de coco y sábila">
+        <div class="tarjeta-info">
+          <h3>Shampoo de coco y sábila</h3>
+          <p>Limpia suave y mantiene la hidratación. 350 ml.</p>
+          <span class="precio">$25.000</span>
+          <a href="#calculadora" class="boton-pequeno">Cotizar</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <img src="/img/producto2.svg" alt="Acondicionador de mango">
+        <div class="tarjeta-info">
+          <h3>Acondicionador de mango</h3>
+          <p>Desenreda y da suavidad sin apelmazar. 350 ml.</p>
+          <span class="precio">$35.000</span>
+          <a href="#calculadora" class="boton-pequeno">Cotizar</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <img src="/img/producto3.svg" alt="Mascarilla de aguacate">
+        <div class="tarjeta-info">
+          <h3>Mascarilla de aguacate</h3>
+          <p>Tratamiento intenso para cabello seco o dañado. 250 g.</p>
+          <span class="precio">$45.000</span>
+          <a href="#calculadora" class="boton-pequeno">Cotizar</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 5. PROMOCIONES -->
+  <section id="promociones" class="promociones">
+    <article class="tarjeta-promocion">
+      <img src="/img/promo1.svg" alt="Kit de hidratación">
+
+      <div class="contenido-promocion">
+        <span class="descuento">20% menos</span>
+        <h3>Kit de hidratación completo</h3>
+        <p>Shampoo + acondicionador + mascarilla. Disponible este mes.</p>
+        <a href="#contacto" class="boton">Pedir el kit</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 6. CALCULADORA CON PYTHON -->
+  <section id="calculadora" class="seccion-calculadora">
+    <h2>Calcula el valor de tu pedido</h2>
+
+    <div class="calculadora-contenedor">
+
+      <div class="calculadora-formulario">
+        <h3>Información del pedido</h3>
+
+        <form method="POST" action="/api/calculadora">
+
+          <label for="producto">Producto:</label>
+          <select id="producto" name="opcion" required>
+            <option value="">Selecciona una opción</option>
+            <option value="shampoo">Shampoo de coco y sábila - $25.000</option>
+            <option value="acondicionador">Acondicionador de mango - $35.000</option>
+            <option value="mascarilla">Mascarilla de aguacate - $45.000</option>
+          </select>
+
+          <label for="cantidad">Cantidad:</label>
+          <input
+            type="number"
+            id="cantidad"
+            name="cantidad"
+            placeholder="Ingresa la cantidad"
+            min="1"
+            value="1"
+            step="1"
+            required
+          >
+
+          <label for="descuento">Código de descuento:</label>
+          <input
+            type="text"
+            id="descuento"
+            name="codigo_promo"
+            placeholder="Si tienes un código, escríbelo"
+          >
+
+          <button type="submit" class="boton-calcular">
+            Calcular pedido
+          </button>
+
+        </form>
+      </div>
+
+      <div class="resultado-calculadora">
+        <h3>Resumen de tu pedido</h3>
+        <p>Selecciona tu producto, indica la cantidad y, si tienes uno, ingresa tu código promocional.</p>
+        <hr>
+        <p>Descuentos disponibles:</p>
+        <p>10% por compras de 3 unidades o más.</p>
+        <p>10% adicional con el código PROMO10.</p>
+        <p class="mensaje-calculadora">
+          Al calcular, Python mostrará el resumen de tu cotización.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. CONTACTO -->
+  <section id="contacto" class="seccion-contacto">
+    <h2>¡Hablemos!</h2>
+
+    <div class="contacto-contenedor">
+
+      <div class="contacto-informacion">
+        <h3>Información de contacto</h3>
+
+        <div class="dato-contacto">
+          <h4>WhatsApp</h4>
+          <p>
+            <a href="https://wa.me/573000000000" target="_blank" rel="noopener">
+              300 000 0000
+            </a>
+          </p>
+        </div>
+
+        <div class="dato-contacto">
+          <h4>Correo electrónico</h4>
+          <p>
+            <a href="mailto:hola@raizviva.com">hola@raizviva.com</a>
+          </p>
+        </div>
+
+        <div class="dato-contacto">
+          <h4>Ubicación</h4>
+          <p>Barranquilla, Colombia</p>
+        </div>
+
+        <div class="dato-contacto">
+          <h4>Horario de atención</h4>
+          <p>Lunes a sábado: 8:00 a. m. - 6:00 p. m.</p>
+        </div>
+
+        <div class="dato-contacto">
+          <h4>Redes sociales</h4>
+          <p>
+            <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> ·
+            <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="contacto-formulario">
+        <h3>Envíanos un mensaje</h3>
+        <p>¿Tienes preguntas sobre nuestros productos?</p>
+        <p>Escríbenos directamente a nuestro correo electrónico.</p>
+        <a class="boton-contacto" href="mailto:hola@raizviva.com">
+          Enviar mensaje
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. PIE DE PÁGINA -->
+  <footer class="pie">
+    <p><strong>Raíz Viva</strong> · © 2026 Todos los derechos reservados.</p>
+
+    <p>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+  </footer>
+
+</body>
+</html>
